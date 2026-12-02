@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership by Wesley Molnar — Silent Lineup Brochure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="diamond" aria-hidden="true"></span>
+      <span>LEADERSHIP · SILENT LINEUP</span>
+    </div>
+    <div class="hud-actions">
+      <button id="themeBtn" class="hud-btn" type="button">Paper</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="brochureRig" class="brochure-rig" aria-label="Interactive 3D Trifold Brochure">
+      <!-- CENTER PANEL -->
+      <div id="centerSlot" class="panel-slot center-slot">
+        <!-- INSIDE CENTER: SECTION D (ACTIVITY EXPLANATION) -->
+        <section class="face face-front panel-inside-center">
+          <div class="panel-top">
+            <span class="tag">SECTION D</span>
+            <span class="micro">WORKSHOP ACTIVITY</span>
+          </div>
+          <h2 class="heading"><em>Silent</em> Lineup</h2>
+          <p class="body-copy">
+            In this activity, the group gets a randomized prompt for the order of how they should line up. Everyone must line up in order without speaking or using verbal cues.
+          </p>
+
+          <div class="simple-block">
+            <span class="mini-label">HOW IT RUNS</span>
+            <p class="small-copy">
+              1. Roll the prompt.<br />
+              2. Line up silently in order.<br />
+              3. Check the order of the line. (You can talk at this point to check.)<br />
+              4. Quick debrief on who stepped up &amp; why.<br />
+              5. Next round.
+            </p>
+          </div>
+        </section>
+
+        <!-- OUTSIDE CENTER (BACK COVER): SECTION F -->
+        <section class="face face-back panel-back-cover">
+          <div class="panel-top">
+            <span class="tag">SECTION F</span>
+            <span class="micro">BACK COVER</span>
+          </div>
+          <h2 class="heading">Why I chose <em>leadership.</em></h2>
+          <p class="body-copy">
+            I chose leadership because it's an important transferable skill. It's already important being an essential skill in any workplace but it's even more important because it's one of the more noticeable skills. Employers can spot leadership easily because leadership is flashy.
+          </p>
+          <p class="body-copy">
+            Understanding how to be a leader gives you a huge advantage in your future careers.
+          </p>
+          <p class="body-copy">
+            The silent lineup game was created because of my goals and plans to design an activity that would exercise leadership for every group member within any group size with minimal equipment or setting requirements.
+          </p>
+        </section>
+      </div>
+
+      <!-- LEFT FLAP (HINGED ON LEFT EDGE OF CENTER) -->
+      <div id="leftFlap" class="panel-slot left-flap">
+        <!-- INSIDE LEFT: SECTION C -->
+        <section class="face face-front panel-inside-left">
+          <div class="panel-top">
+            <span class="tag">SECTION C</span>
+            <span class="micro">DEVELOPMENT</span>
+          </div>
+          <h2 class="heading">Leadership, <em>a skill.</em></h2>
+          <p class="body-copy">
+            You aren't born with leadership. You learn it and you practice it.
+          </p>
+          <p class="body-copy">
+            You exercise your leadership abilities by stepping up in group tasks, paying attention to your peers, communicating clearly without needing to talk over others and reflecting.
+          </p>
+          <div class="photo-frame">
+            <img
+              src="leadership-photo.jpg"
+              onerror="this.onerror=null;this.src='../../brain/a3e5bed2-69ba-4480-9cd0-74dcbfe59a84/.user_uploaded/media_1796248373846_2b93e688.jpg';"
+              alt="Team leader standing in front of colleagues"
+            />
+          </div>
+          <div class="crease-shadow right"></div>
+        </section>
+
+        <!-- OUTSIDE LEFT (FRONT COVER) -->
+        <section class="face face-back panel-cover">
+          <div class="panel-top">
+            <span class="tag">WORKSHOP BROCHURE</span>
+            <span class="micro">COVER</span>
+          </div>
+          <div class="cover-body">
+            <span class="mini-label">TRANSFERABLE SKILLS</span>
+            <h1 class="cover-title"><em>Leadership</em></h1>
+            <p class="cover-author">by Wesley Molnar</p>
+            <div class="cover-rule"></div>
+            <p class="body-copy">
+              An exercise in the transferrable skill of leadership for groups of all sizes.
+            </p>
+          </div>
+          <div class="crease-shadow left"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT FLAP (HINGED ON RIGHT EDGE OF CENTER) -->
+      <div id="rightFlap" class="panel-slot right-flap">
+        <!-- INSIDE RIGHT: SECTION E (ORDER RANDOMIZER & TIMER) -->
+        <section class="face face-front panel-inside-right">
+          <div class="panel-top">
+            <span class="tag">SECTION E</span>
+            <span class="micro">RANDOMIZER &amp; TIMER</span>
+          </div>
+          <h2 class="heading">Order <em>Randomizer</em></h2>
+
+          <div class="rand-card">
+            <div class="rand-top">
+              <span class="mini-label">LINE UP BY</span>
+              <span id="timerText" class="timer-pill">00:40</span>
+            </div>
+
+            <div id="promptBox" class="prompt-display">
+              <div id="promptTitle" class="prompt-main">Ready</div>
+              <div id="promptSub" class="prompt-sub">Press Roll for a random prompt</div>
+            </div>
+
+            <button id="rollBtn" class="btn-gold full" type="button">Roll Random Prompt</button>
+
+            <div class="preset-row" aria-label="Timer Presets">
+              <button class="preset-btn active" data-secs="40" type="button">1–4 · 40s</button>
+              <button class="preset-btn" data-secs="120" type="button">5–9 · 2m</button>
+              <button class="preset-btn" data-secs="180" type="button">10+ · 3m</button>
+            </div>
+
+            <div class="timer-controls">
+              <button id="timerBtn" class="btn-ghost" type="button">Start Timer</button>
+              <button id="resetTimerBtn" class="btn-ghost" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="crease-shadow left"></div>
+        </section>
+
+        <!-- OUTSIDE RIGHT (INNER FLAP): SECTIONS A & B -->
+        <section class="face face-back panel-flap-ab">
+          <div class="panel-top">
+            <span class="tag">SECTIONS A &amp; B</span>
+            <span class="micro">OVERVIEW</span>
+          </div>
+
+          <div class="ab-section">
+            <span class="mini-label">A · WHAT IS LEADERSHIP?</span>
+            <h2 class="heading small"><em>Leadership</em></h2>
+            <p class="body-copy">
+              Leadership is the ability to guide a group toward a shared goal through clear direction, awareness and cooperation. Leadership is not about holding a title or speaking loud over others. (Foreshadowing)
+            </p>
+          </div>
+
+          <div class="ab-divider"></div>
+
+          <div class="ab-section">
+            <span class="mini-label">B · WHY IT MATTERS AT WORK</span>
+            <h2 class="heading small">In the <em>Workplace</em></h2>
+            <p class="body-copy">
+              Leadership matters in the workplace because companies need people who can keep a team organized, remain calm and decisive under pressure, and make sure everyone is on the same page through clear communication.
+            </p>
+          </div>
+          <div class="crease-shadow right"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Brochure Controls">
+    <button class="dock-btn active" data-state="closed" type="button">1 · Cover</button>
+    <button class="dock-btn" data-state="peek" type="button">2 · A &amp; B</button>
+    <button class="dock-btn" data-state="open" type="button">3 · Inside (C · D · E)</button>
+    <button class="dock-btn" data-state="back" type="button">4 · Back (F)</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
